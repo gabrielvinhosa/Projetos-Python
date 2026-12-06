@@ -54,16 +54,8 @@ def responder(msg):
     if "humano" in texto or "atendente" in texto or "recepcionista" in texto:
         return "Claro! Vou chamar a recepcionista para te atender. (encaminhado para um humano)"
 
-    if "preço" in texto or "preco" in texto or "valor" in texto or "quanto custa" in texto:
-        return lista_precos()
-
-    if "horário" in texto or "horario" in texto or "abre" in texto or "funciona" in texto:
-        return "Funcionamos de segunda a sexta, das 8h às 20h, e sábado das 8h às 14h. Domingo estamos fechados."
-
-    if "cancelar" in texto:
-        estado["etapa"] = "cancelar"
-        return "Sem problema! Me diz o dia e a hora do agendamento (exemplo: 08/12 15:00)."
-
+    # Primeiro resolve a etapa atual do agendamento/cancelamento,
+    # para que "quero agendar um horário" não caia na resposta de horários.
     if estado["etapa"] == "cancelar":
         if texto in agenda:
             del agenda[texto]
@@ -71,10 +63,6 @@ def responder(msg):
             return f"Pronto, cancelei o horário de {texto}. Quer agendar outro dia?"
         estado["etapa"] = "inicio"
         return "Não encontrei agendamento nesse dia e hora. Quer tentar agendar de novo?"
-
-    if "agendar" in texto and estado["etapa"] == "inicio":
-        estado["etapa"] = "servico"
-        return lista_precos()
 
     if estado["etapa"] == "servico":
         # confere os nomes maiores primeiro ("depilação a laser" antes de "laser")
@@ -109,6 +97,21 @@ def responder(msg):
         estado["etapa"] = "inicio"
         return (f"Agendado, {msg.strip()}! {servico} no dia {estado['dia']} às {estado['hora']}. "
                 "Te mando um lembrete no dia anterior. Até lá!")
+
+    # Nenhuma etapa em andamento: entende a intenção da mensagem.
+    if "agendar" in texto:
+        estado["etapa"] = "servico"
+        return lista_precos()
+
+    if "cancelar" in texto:
+        estado["etapa"] = "cancelar"
+        return "Sem problema! Me diz o dia e a hora do agendamento (exemplo: 08/12 15:00)."
+
+    if "preço" in texto or "preco" in texto or "valor" in texto or "quanto custa" in texto:
+        return lista_precos()
+
+    if "horário" in texto or "horario" in texto or "abre" in texto or "funciona" in texto:
+        return "Funcionamos de segunda a sexta, das 8h às 20h, e sábado das 8h às 14h. Domingo estamos fechados."
 
     return ("Oi! Sou a assistente da Clínica Adalgisa. Posso te passar os preços, "
             "os horários de funcionamento ou agendar um horário. O que você precisa?")
