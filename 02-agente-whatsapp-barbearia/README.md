@@ -46,3 +46,7 @@ Dicionários, funções, laços, condicionais, máquina de estados simples e ent
 ## Ideia por trás
 
 Este é o demo do serviço de consultoria de IA para pequenos negócios: o mesmo agente, ligado ao WhatsApp real de uma loja, atenderia os clientes dela 24h por dia.
+
+## Adaptações
+
+- [Clínica Adalgisa](adaptacao-clinica-adalgisa/) — versão com os serviços, preços e horários da Clínica Adalgisa (Curitiba/PR).
