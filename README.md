@@ -10,6 +10,7 @@ Sou estudante de Técnico em Desenvolvimento de Sistemas (Senac) e de Engenharia
 |---|---------|---------------|
 | 01 | [Calculadora simples](01-calculadora-simples) | Funções, entrada do usuário, laços, tratamento de erros |
 | 02 | [Agente de WhatsApp para agendamento](02-agente-whatsapp-barbearia) | Dicionários, funções, máquina de estados, entrada do usuário |
+| 03 | [Jogo da Forca](03-jogo-da-forca) | Listas, conjuntos, funções, arquivos, tratamento de erros |
 
 ## Como rodar
 
